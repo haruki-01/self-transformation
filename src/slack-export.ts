@@ -1,5 +1,8 @@
 import { strFromU8, unzipSync } from "fflate";
-import { basename } from "node:path";
+
+function fileName(path: string): string {
+  return path.replace(/\\/g, "/").split("/").pop() ?? path;
+}
 
 export interface SlackExportMessage {
   channel: string;
@@ -56,8 +59,8 @@ function parseJson(raw: string): unknown {
   return JSON.parse(raw);
 }
 
-export function parseSlackExportZip(buffer: Buffer, sourceName = "slack-export.zip"): SlackExportSummary {
-  const files = unzipSync(new Uint8Array(buffer));
+export function parseSlackExportZip(buffer: Uint8Array, sourceName = "slack-export.zip"): SlackExportSummary {
+  const files = unzipSync(buffer);
   const messages: SlackExportMessage[] = [];
   const users = new Set<string>();
   const channelNames = new Set<string>();
@@ -186,7 +189,7 @@ export function formatImportSummary(summary: SlackExportSummary): string {
     .join("\n");
   const commitments = summary.commitments.slice(0, 8).map((c) => `• ${c}`).join("\n");
   return [
-    `*Slack export を読み込みました* (${basename(summary.source)})`,
+    `*Slack export を読み込みました* (${fileName(summary.source)})`,
     `チャンネル ${summary.channelCount} / メッセージ ${summary.messageCount} / ユーザー ${summary.userCount}`,
     "",
     "*活発なチャンネル*",

@@ -6,6 +6,7 @@ import type { AppConfig } from "./config.js";
 import { todayInTimeZone } from "./dates.js";
 import {
   addHabit,
+  applySlackImport,
   ensureDefaultHabits,
   parseMood,
   streakForHabit,
@@ -147,7 +148,9 @@ export function createApp(config: AppConfig, store = new JsonStore(storePath(con
       );
       return;
     }
-    const summary = parseSlackExportZip(readFileSync(path), path);
+    const summary = parseSlackExportZip(new Uint8Array(readFileSync(path)), path);
+    const data = applySlackImport(load(), summary, command.user_id, new Date().toISOString());
+    save(data);
     await respond(formatImportSummary(summary));
   });
 

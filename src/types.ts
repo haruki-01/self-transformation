@@ -39,6 +39,18 @@ export interface AppData {
   habits: Habit[];
   habitLogs: HabitLog[];
   lastUserId?: string;
+  lastImport?: SlackImport;
+}
+
+export interface SlackImport {
+  importedAt: string;
+  source: string;
+  channelCount: number;
+  messageCount: number;
+  userCount: number;
+  channels: { name: string; messageCount: number }[];
+  themes: { word: string; count: number }[];
+  commitments: string[];
 }
 
 export function emptyData(): AppData {

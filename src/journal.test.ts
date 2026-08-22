@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { addDays, startOfWeek, todayInTimeZone } from "../src/dates.js";
 import {
   addHabit,
+  applySlackImport,
   ensureDefaultHabits,
   parseMood,
   streakForHabit,
@@ -74,5 +75,26 @@ describe("journal", () => {
 
   it("adds days correctly", () => {
     expect(addDays("2026-08-31", 1)).toBe("2026-09-01");
+  });
+
+  it("applies a Slack import into the journal", () => {
+    const data = applySlackImport(
+      emptyData(),
+      {
+        source: "slack0820.zip",
+        channelCount: 1,
+        messageCount: 2,
+        userCount: 1,
+        channels: [{ name: "self-growth", messageCount: 2 }],
+        themes: [{ word: "習慣", count: 3 }],
+        commitments: ["今日は習慣トラッカーを実装する"],
+        sampleMessages: [],
+      },
+      "U1",
+      "2026-08-22T00:00:00Z",
+    );
+    expect(data.lastImport?.messageCount).toBe(2);
+    expect(data.habits.some((h) => h.name === "習慣")).toBe(true);
+    expect(data.habits.some((h) => h.name === "学習")).toBe(true);
   });
 });

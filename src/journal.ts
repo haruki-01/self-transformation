@@ -1,6 +1,7 @@
-import type { AppData, CheckIn, Habit, HabitLog, Mood, Reflection } from "./types.js";
+import type { AppData, CheckIn, Habit, HabitLog, Mood, Reflection, SlackImport } from "./types.js";
 import { DEFAULT_HABITS } from "./types.js";
 import { addDays, dateRangeInclusive, startOfWeek } from "./dates.js";
+import type { SlackExportSummary } from "./slack-export.js";
 
 function id(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -115,4 +116,35 @@ export function parseMood(value: string | undefined): Mood {
   const n = Number(value);
   if (n >= 1 && n <= 5) return n as Mood;
   return 3;
+}
+
+export function applySlackImport(
+  data: AppData,
+  summary: SlackExportSummary,
+  userId: string,
+  nowIso: string,
+): AppData {
+  let next = ensureDefaultHabits({ ...data, lastUserId: userId }, userId, nowIso);
+  const record: SlackImport = {
+    importedAt: nowIso,
+    source: summary.source,
+    channelCount: summary.channelCount,
+    messageCount: summary.messageCount,
+    userCount: summary.userCount,
+    channels: summary.channels,
+    themes: summary.themes,
+    commitments: summary.commitments,
+  };
+  next = { ...next, lastImport: record };
+
+  const habitCandidates = summary.themes
+    .map((t) => t.word)
+    .filter((word) => word.length >= 2 && word.length <= 10)
+    .slice(0, 4);
+  for (const name of habitCandidates) {
+    if (!DEFAULT_HABITS.includes(name as (typeof DEFAULT_HABITS)[number])) {
+      next = addHabit(next, userId, name, nowIso);
+    }
+  }
+  return next;
 }

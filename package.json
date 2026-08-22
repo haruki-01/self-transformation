@@ -7,7 +7,10 @@
   "scripts": {
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
-    "build": "tsc",
+    "web": "vite",
+    "web:build": "vite build",
+    "web:preview": "vite preview --host --port 4173",
+    "build": "tsc && vite build",
     "test": "vitest run",
     "test:watch": "vitest",
     "import": "tsx src/cli/import-slack-export.ts",
@@ -34,6 +37,7 @@
     "@types/node-cron": "^3.0.11",
     "tsx": "^4.20.5",
     "typescript": "^5.9.2",
+    "vite": "^7.3.6",
     "vitest": "^3.2.4"
   }
 }

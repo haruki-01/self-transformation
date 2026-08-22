@@ -11,5 +11,5 @@ if (!existsSync(path)) {
   process.exit(1);
 }
 
-const summary = parseSlackExportZip(readFileSync(path), path);
+const summary = parseSlackExportZip(new Uint8Array(readFileSync(path)), path);
 console.log(formatImportSummary(summary));

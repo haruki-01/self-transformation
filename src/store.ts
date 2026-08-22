@@ -18,6 +18,7 @@ export class JsonStore {
       habits: parsed.habits ?? [],
       habitLogs: parsed.habitLogs ?? [],
       lastUserId: parsed.lastUserId,
+      lastImport: parsed.lastImport,
     };
   }
 

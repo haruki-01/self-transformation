@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { strToU8, zipSync } from "fflate";
 import { extractCommitments, extractThemes, parseSlackExportZip } from "../src/slack-export.js";
 
-function sampleZip(): Buffer {
-  const archived = zipSync({
+function sampleZip(): Uint8Array {
+  return zipSync({
     "channels.json": strToU8(
       JSON.stringify([{ id: "C1", name: "self-growth" }, { id: "C2", name: "random" }]),
     ),
@@ -25,7 +25,6 @@ function sampleZip(): Buffer {
       ]),
     ),
   });
-  return Buffer.from(archived);
 }
 
 describe("slack export", () => {
