@@ -1,0 +1,71 @@
+{
+  "display_information": {
+    "name": "Self Transformation",
+    "description": "朝のチェックイン、夜の振り返り、習慣と週次レビュー",
+    "background_color": "#1f6feb"
+  },
+  "features": {
+    "app_home": {
+      "home_tab_enabled": true,
+      "messages_tab_enabled": true,
+      "messages_tab_read_only_enabled": false
+    },
+    "bot_user": {
+      "display_name": "self-transformation",
+      "always_online": true
+    },
+    "slash_commands": [
+      {
+        "command": "/checkin",
+        "description": "朝のチェックイン",
+        "usage_hint": "意図 | 最重要タスク | 気分1-5",
+        "should_escape": false
+      },
+      {
+        "command": "/reflect",
+        "description": "夜の振り返り",
+        "usage_hint": "できたこと | 学び | 明日の一歩 | 気分1-5",
+        "should_escape": false
+      },
+      {
+        "command": "/habit",
+        "description": "習慣の追加・達成・一覧",
+        "usage_hint": "add|done|list 名前",
+        "should_escape": false
+      },
+      {
+        "command": "/weekly",
+        "description": "週次レビュー",
+        "should_escape": false
+      },
+      {
+        "command": "/import",
+        "description": "Slack export zip を読み込む",
+        "usage_hint": "slack0820.zip",
+        "should_escape": false
+      }
+    ]
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "app_mentions:read",
+        "chat:write",
+        "commands",
+        "im:write",
+        "users:read"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "bot_events": ["app_home_opened", "app_mention"]
+    },
+    "interactivity": {
+      "is_enabled": true
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false
+  }
+}
