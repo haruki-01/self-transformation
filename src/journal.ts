@@ -136,15 +136,5 @@ export function applySlackImport(
     commitments: summary.commitments,
   };
   next = { ...next, lastImport: record };
-
-  const habitCandidates = summary.themes
-    .map((t) => t.word)
-    .filter((word) => word.length >= 2 && word.length <= 10)
-    .slice(0, 4);
-  for (const name of habitCandidates) {
-    if (!DEFAULT_HABITS.includes(name as (typeof DEFAULT_HABITS)[number])) {
-      next = addHabit(next, userId, name, nowIso);
-    }
-  }
   return next;
 }

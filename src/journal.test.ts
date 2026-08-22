@@ -94,7 +94,8 @@ describe("journal", () => {
       "2026-08-22T00:00:00Z",
     );
     expect(data.lastImport?.messageCount).toBe(2);
-    expect(data.habits.some((h) => h.name === "習慣")).toBe(true);
+    expect(data.lastImport?.commitments[0]).toContain("習慣");
     expect(data.habits.some((h) => h.name === "学習")).toBe(true);
+    expect(data.habits.some((h) => h.name === "streak")).toBe(false);
   });
 });
