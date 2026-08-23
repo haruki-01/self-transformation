@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "import": "tsx src/cli/import-slack-export.ts",
+    "sample:zip": "node scripts/build-slack0820-sample.mjs",
     "typecheck": "tsc --noEmit"
   },
   "engines": {

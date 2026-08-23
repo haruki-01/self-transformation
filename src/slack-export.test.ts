@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { strToU8, zipSync } from "fflate";
 import { extractCommitments, extractThemes, parseSlackExportZip } from "../src/slack-export.js";
@@ -34,6 +36,16 @@ describe("slack export", () => {
     expect(summary.userCount).toBe(1);
     expect(summary.channels[0]?.name).toBe("self-growth");
     expect(summary.commitments.length).toBeGreaterThan(0);
+  });
+
+  it("parses the committed fixtures/slack0820.zip", () => {
+    const path = resolve("fixtures/slack0820.zip");
+    const summary = parseSlackExportZip(new Uint8Array(readFileSync(path)), "slack0820.zip");
+    expect(summary.channelCount).toBe(3);
+    expect(summary.messageCount).toBe(9);
+    expect(summary.userCount).toBe(1);
+    expect(summary.commitments.length).toBeGreaterThan(0);
+    expect(summary.channels.map((c) => c.name).sort()).toEqual(["habits", "learning", "self-growth"]);
   });
 
   it("extracts themes and commitments", () => {

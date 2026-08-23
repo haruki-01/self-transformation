@@ -12,11 +12,29 @@ npm run web
 ブラウザで [http://localhost:5173](http://localhost:5173) を開きます。
 
 - `slack0820.zip`（Slack 公式 export）を画面にドロップする
-- または「slack0820 のデモを読み込む」でサンプルを入れる
+- または「slack0820 のデモを読み込む」でリポジトリ同梱のサンプル（`web/public/slack0820.zip`）を入れる
 - 読み込んだテーマは習慣候補になり、コミットメントはクリックで今日の意図になります
 - 記録はブラウザの localStorage に保存されます
 
 本番用の静的ファイルは `npm run web:build` で `dist-web/` に出ます。
+
+## slack0820.zip
+
+リポジトリにはサンプルの Slack export を同梱しています。
+
+| 場所 | 用途 |
+| --- | --- |
+| `fixtures/slack0820.zip` | CLI / テスト / Bot の既定入力 |
+| `web/public/slack0820.zip` | ブラウザの「デモを読み込む」 |
+| `data/slack0820.zip` | ローカル上書き用（gitignore） |
+
+再生成:
+
+```bash
+npm run sample:zip
+```
+
+本物の Slack export がある場合は、同じファイル名で上書きするか画面にドロップしてください。
 
 ## Slack Bot として使う
 

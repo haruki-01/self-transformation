@@ -140,11 +140,16 @@ export function createApp(config: AppConfig, store = new JsonStore(storePath(con
     const specified = (command.text ?? "").trim();
     const candidates = specified
       ? [specified, join(config.DATA_DIR, specified)]
-      : [join(config.DATA_DIR, "slack0820.zip"), "slack0820.zip"];
+      : [
+          join(config.DATA_DIR, "slack0820.zip"),
+          "fixtures/slack0820.zip",
+          "web/public/slack0820.zip",
+          "slack0820.zip",
+        ];
     const path = candidates.find((p) => existsSync(p));
     if (!path) {
       await respond(
-        "Slack export の zip が見つかりませんでした。`data/slack0820.zip` を置くか、`/import パス` を指定してください。",
+        "Slack export の zip が見つかりませんでした。`fixtures/slack0820.zip` を使うか、`data/slack0820.zip` を置くか、`/import パス` を指定してください。",
       );
       return;
     }

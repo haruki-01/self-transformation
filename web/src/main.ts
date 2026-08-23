@@ -13,7 +13,6 @@ import {
   weeklySummary,
 } from "../../src/journal.js";
 import { parseSlackExportZip } from "../../src/slack-export.js";
-import { strToU8, zipSync } from "fflate";
 import type { AppData, Mood } from "../../src/types.js";
 import { loadData, saveData } from "./storage.js";
 
@@ -62,33 +61,14 @@ function applyBytes(bytes: Uint8Array, sourceName: string) {
   persist(applySlackImport(data, summary, USER, new Date().toISOString()), `${sourceName} を読み込みました`);
 }
 
-function loadDemoExport() {
-  const bytes = zipSync({
-    "channels.json": strToU8(JSON.stringify([{ id: "C1", name: "self-growth" }])),
-    "users.json": strToU8(JSON.stringify([{ id: "U1", name: "haruki" }])),
-    "self-growth/2026-08-20.json": strToU8(
-      JSON.stringify([
-        {
-          type: "message",
-          user: "U1",
-          ts: "1",
-          text: "今日は習慣トラッカーを実装する。目標は毎日チェックインすること。",
-        },
-        {
-          type: "message",
-          user: "U1",
-          ts: "2",
-          text: "明日は振り返りのテンプレートを書く",
-        },
-        {
-          type: "message",
-          user: "U1",
-          ts: "3",
-          text: "今週は学習の streak を切らさない",
-        },
-      ]),
-    ),
-  });
+async function loadDemoExport() {
+  const response = await fetch("/slack0820.zip");
+  if (!response.ok) {
+    flash = "slack0820.zip の読み込みに失敗しました";
+    render();
+    return;
+  }
+  const bytes = new Uint8Array(await response.arrayBuffer());
   applyBytes(bytes, "slack0820.zip");
 }
 
@@ -206,7 +186,7 @@ function render() {
         <div class="drop" id="drop">
           <p>ここに Slack export の zip をドロップするか、ファイルを選んでください。</p>
           <button type="button" class="secondary" id="pick">ファイルを選ぶ</button>
-          <button type="button" id="demo">slack0820 のデモを読み込む</button>
+          <button type="button" id="demo">同梱の slack0820.zip を読み込む</button>
           <input id="file" type="file" accept=".zip,application/zip" />
         </div>
         ${
@@ -283,7 +263,9 @@ function bind() {
   const fileInput = root.querySelector<HTMLInputElement>("#file")!;
   const drop = root.querySelector<HTMLDivElement>("#drop")!;
   root.querySelector("#pick")?.addEventListener("click", () => fileInput.click());
-  root.querySelector("#demo")?.addEventListener("click", () => loadDemoExport());
+  root.querySelector("#demo")?.addEventListener("click", () => {
+    void loadDemoExport();
+  });
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
     if (file) void importZip(file);
